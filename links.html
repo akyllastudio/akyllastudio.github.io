@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2026102801">
+  <link rel="stylesheet" href="css/style.css?v=2026120401">
   <style>
     body { min-height: 100vh; background: #07080c; }
 
@@ -77,22 +77,26 @@
       background: rgba(18, 21, 29, .72); border: 1px solid rgba(255,255,255,.08);
       backdrop-filter: blur(20px); box-shadow: 0 30px 80px rgba(0,0,0,.5);
     }
-    .capa {
-      height: 132px; position: relative; overflow: hidden;
-      background: linear-gradient(120deg, var(--roxo), var(--azul) 50%, var(--ciano), var(--roxo));
-      background-size: 300% 100%; animation: fluir 10s linear infinite;
-    }
+    /* Capa: mesma esfera 3D do topo do site, com a foto saindo dela */
+    .capa { height: 150px; position: relative; overflow: hidden; background: #0d0b1e; }
     .capa::before {
-      content: ""; position: absolute; inset: 0;
-      background:
-        radial-gradient(circle at 20% 120%, rgba(255,255,255,.35), transparent 40%),
-        linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px) 0 0 / 22px 22px,
-        linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px) 0 0 / 22px 22px;
+      content: ""; position: absolute; left: 50%; top: 38px; width: 260px; height: 260px; margin-left: -130px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 26%, #d6c2ff 0, var(--roxo) 24%, var(--azul) 56%, #0c1a5e 80%);
+      box-shadow: 0 0 110px rgba(var(--brilho), .6), inset -26px -36px 70px rgba(0,0,0,.5);
+      animation: orbe-flutua 12s ease-in-out infinite;
     }
-    .capa img { position: absolute; right: -24px; top: -18px; width: 190px; opacity: .22; transform: rotate(-12deg); filter: brightness(3) saturate(0); }
-    @keyframes fluir { to { background-position: 300% 0; } }
+    .capa::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 22px 22px,
+                  linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 22px 22px;
+    }
+    .capa img { position: absolute; right: -24px; top: -18px; width: 170px; opacity: .12; transform: rotate(-12deg); filter: brightness(3) saturate(0); z-index: 1; }
+    @media (prefers-reduced-motion: reduce) { .capa::before { animation: none; } }
 
-    .avatar { position: relative; width: 116px; height: 116px; margin: -60px auto 14px; }
+    .perfil__frase { margin: 14px 0 4px; font-family: var(--fonte-titulo); font-size: 1.45rem; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
+    .perfil__frase em { font-style: normal; background: var(--gradiente); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    .avatar { position: relative; width: 140px; height: 140px; margin: -96px auto 14px; z-index: 2; }
     .avatar > img:first-child {
       width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
       border: 4px solid #12151d; box-shadow: 0 0 0 3px rgba(var(--brilho), .7), 0 16px 40px rgba(0,0,0,.5);
@@ -123,9 +127,9 @@
     .numeros-bio span { font-size: .75rem; color: var(--texto-suave); }
 
     /* ---------- Redes (ícones) ---------- */
-    .redes-bio { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 20px 0 6px; }
+    .redes-bio { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 20px 0 6px; }
     .redes-bio a {
-      display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px;
+      display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px;
       background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); color: var(--texto);
       transition: transform .15s, background .15s, border-color .15s;
     }
@@ -178,6 +182,8 @@
 
     /* Serviços 2x2 */
     .servicos-bio { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .servicos-bio > .serv:last-child:nth-child(odd) { grid-column: 1 / -1; } /* número ímpar de serviços: o último ocupa a linha toda */
+    @media (max-width: 420px) { .redes-bio { gap: 6px; } .redes-bio a { width: 38px; height: 38px; border-radius: 11px; } }
     .serv {
       display: block; padding: 16px; border-radius: 18px; text-decoration: none;
       background: rgba(18, 21, 29, .72); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(12px);
@@ -263,18 +269,19 @@
     <section class="perfil entra" style="animation-delay:.08s">
       <div class="capa" aria-hidden="true"><img src="assets/logo-marca.png" alt="" width="190" height="190"></div>
       <div class="avatar">
-        <img src="assets/img/foto-240.webp" alt="Foto de Joás Santana Nascimento, da Akylla Studio" width="116" height="116">
+        <img src="assets/img/foto.jpg" alt="Foto de Joás Santana Nascimento, da Akylla Studio" width="140" height="140">
         <img class="avatar__selo" src="assets/logo-marca-96.png" alt="" width="38" height="38">
       </div>
       <div class="perfil__corpo">
         <h1>Akylla <span>Studio</span></h1>
         <p class="perfil__nome">Joás Santana Nascimento · TI e soluções digitais</p>
+        <p class="perfil__frase">A tecnologia do seu negócio, <em>funcionando</em>.</p>
         <p class="perfil__cargo">Suporte de TI, Wi-Fi e redes, sites, lojas virtuais, cardápios digitais e sistemas para pequenos negócios · Goiânia/GO</p>
         <span class="status"><span class="ponto"></span> Agenda aberta para novos projetos</span>
 
         <div class="numeros-bio">
+          <a href="./#sobre"><strong>4</strong><span>anos em TI</span></a>
           <a href="#produtos"><strong>4</strong><span>produtos no ar</span></a>
-          <a href="#solucoes"><strong>8</strong><span>soluções prontas</span></a>
           <a href="#produtos"><strong>4</strong><span>projetos para clientes</span></a>
         </div>
 
