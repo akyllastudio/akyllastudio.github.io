@@ -618,3 +618,9 @@ details p { color: var(--texto-suave); padding-right: 40px; }
 .hero__visual .chip--2 { bottom: 16%; right: -2%; }
 @media (max-width: 1000px) { .hero__visual { margin: 0 auto; max-width: 400px; } }
 @media (prefers-reduced-motion: reduce) { .orbe, .orbe::after { animation: none; } }
+
+/* Soluções prontas numa grade só (06/12/2026): 4 colunas no computador, 2 no tablet, carrossel no celular.
+   A categoria virou etiqueta no cartão (antes eram grupos de 1 a 3 cartões, com buracos na grade). */
+.solucao__categoria { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--destaque); margin-bottom: 6px; }
+@media (min-width: 641px) { .solucoes--unica { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .solucoes--unica { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; } .solucoes--unica .solucao h4 { font-size: 1.15rem; } }
