@@ -595,3 +595,26 @@ details p { color: var(--texto-suave); padding-right: 40px; }
 /* Grades com 6 cartões (Serviços e Suporte de TI): 3 + 3 no desktop, 2 por linha no tablet */
 @media (min-width: 1001px) { .cartoes--6 .cartao:nth-child(n) { grid-column: span 2; } }
 @media (max-width: 1000px) { .cartoes--6 .cartao:last-child { grid-column: auto; } }
+
+/* Topo: esfera 3D com a foto na frente (substitui as janelas de prints) */
+.hero h1 { font-size: clamp(2.6rem, 5.4vw, 4.3rem); letter-spacing: -.02em; line-height: 1.03; }
+.hero__visual { position: relative; aspect-ratio: 1; width: 100%; max-width: 500px; margin-left: auto; display: grid; place-items: center; }
+.orbe { position: absolute; inset: 3%; border-radius: 50%;
+  background: radial-gradient(circle at 30% 26%, #d6c2ff 0, var(--roxo) 24%, var(--azul) 56%, #0c1a5e 80%);
+  box-shadow: 0 0 140px rgba(var(--brilho), .55), inset -34px -46px 90px rgba(0,0,0,.5);
+  animation: orbe-flutua 12s ease-in-out infinite; }
+.orbe::after { content: ""; position: absolute; inset: 0; border-radius: 50%; mix-blend-mode: screen;
+  background: conic-gradient(from 0deg, transparent, rgba(18,214,255,.4), transparent 35%, rgba(255,255,255,.2), transparent 65%);
+  animation: orbe-gira 20s linear infinite; }
+@keyframes orbe-gira { to { transform: rotate(360deg); } }
+@keyframes orbe-flutua { 50% { transform: translateY(-14px) scale(1.02); } }
+.hero__foto { position: relative; margin: 0; width: 54%; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  border: 4px solid rgba(255,255,255,.9); box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+.hero__foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero__assinatura { position: absolute; bottom: 1%; left: 50%; transform: translateX(-50%); margin: 0; white-space: nowrap;
+  background: var(--superficie); border: 1px solid var(--borda); border-radius: 999px; padding: 8px 18px; font-size: .9rem; }
+.hero__assinatura span { color: var(--texto-suave); margin-left: 8px; }
+.hero__visual .chip--1 { top: 10%; left: -2%; }
+.hero__visual .chip--2 { bottom: 16%; right: -2%; }
+@media (max-width: 1000px) { .hero__visual { margin: 0 auto; max-width: 400px; } }
+@media (prefers-reduced-motion: reduce) { .orbe, .orbe::after { animation: none; } }
