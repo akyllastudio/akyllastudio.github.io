@@ -7,8 +7,8 @@ const CONFIG = {
 
   // Deixe "" para esconder o botão da rede no site
   instagram: "https://www.instagram.com/akylla.studio.ai/",
-  linkedin: "",   // ex: "https://linkedin.com/in/seu_usuario"
-  facebook: "",   // ex: "https://facebook.com/akyllastudio"
+  linkedin: "https://www.linkedin.com/in/jo%C3%A1s-santana-b74253446",
+  facebook: "https://www.facebook.com/profile.php?id=61597201021180",
   tiktok: "https://www.tiktok.com/@akylla.studio",
   youtube: "https://www.youtube.com/@AkyllaStudio",
   email: "",      // ex: "contato@akyllastudio.com.br"

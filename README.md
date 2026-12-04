@@ -22,6 +22,7 @@ Atendimento direto com o desenvolvedor · Goiânia/GO e todo o Brasil
 
 | Serviço | Para quem | A partir de |
 |---|---|---|
+| **[Suporte de TI e redes](https://akyllastudio.github.io/#ti)** | Empresas e residências em Goiânia: formatação, Wi-Fi, rede, impressoras e suporte mensal | R$ 90 |
 | **Página de vendas** | Anúncios, lançamentos, infoprodutos | R$ 900 |
 | **[Cardápio digital](https://tanattos18.github.io/Cardapio_Digital/)** | Restaurantes, lanchonetes e delivery: 30 modelos, pedido pelo WhatsApp | R$ 297 |
 | **Site institucional** | Clínicas, escritórios, prestadores de serviço | R$ 1.800 |
