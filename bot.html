@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akylla Bot | Atendimento e pedidos no WhatsApp</title>
+<meta name="description" content="O Akylla Bot atende seus clientes no WhatsApp, responde dúvidas, anota pedidos com total e chama sua equipe quando precisa. Veja funcionando.">
+<link rel="canonical" href="https://akyllastudio.github.io/bot.html">
+<meta name="theme-color" content="#0f1013">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://akyllastudio.github.io/bot.html">
+<meta property="og:title" content="Akylla Bot | Seu WhatsApp atendendo e anotando pedidos">
+<meta property="og:description" content="Veja o bot funcionando: saúda, anota o pedido, soma o total e responde sobre Pix.">
+<meta property="og:image" content="https://akyllastudio.github.io/assets/img/akylla-bot-demo-poster.jpg">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#0f1013;--superficie:#17181d;--borda:#26272f;--texto:#f2f1ec;--suave:#a7a49b;--destaque:#c9a86a;--verde:#1faa55}
+*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--texto);font-family:"Public Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
+a{color:inherit}.wrap{max-width:1060px;margin:0 auto;padding:24px 20px 64px}
+.topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
+.marca{display:flex;gap:10px;align-items:center;text-decoration:none;font-family:Fraunces,Georgia,serif;font-size:1.15rem}
+.marca img{width:34px;height:34px}.marca b{font-weight:600}.marca span{font-style:italic;color:var(--destaque)}
+.voltar{color:var(--suave);text-decoration:none;font-size:.9rem}.voltar:hover{color:var(--destaque)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.selo{display:inline-block;padding:6px 12px;border:1px solid var(--borda);border-radius:999px;color:var(--destaque);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.08;font-weight:600;margin:18px 0 14px}
+h1 em{font-style:italic;color:var(--destaque)}
+.sub{color:var(--suave);font-size:1.08rem;max-width:34rem}
+.cta{display:inline-flex;gap:10px;align-items:center;margin-top:26px;padding:16px 24px;border-radius:12px;background:var(--verde);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 12px 30px rgba(31,170,85,.28);transition:transform .15s,background .15s}
+.cta:hover{transform:translateY(-2px);background:#23bc5e}
+.nota{color:var(--suave);font-size:.85rem;margin-top:12px}
+.telefone{justify-self:center;width:min(340px,88vw);border:1px solid var(--borda);border-radius:34px;padding:12px;background:#000;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.telefone video{width:100%;border-radius:24px;display:block;aspect-ratio:9/16;object-fit:cover;background:#111}
+.legenda{text-align:center;color:var(--suave);font-size:.82rem;margin-top:14px}
+h2{font-family:Fraunces,Georgia,serif;font-size:1.9rem;font-weight:600;margin:72px 0 8px}
+h2 em{font-style:italic;color:var(--destaque)}
+.intro{color:var(--suave);max-width:42rem}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.cartao{background:var(--superficie);border:1px solid var(--borda);border-radius:16px;padding:24px;transition:border-color .15s,transform .15s}
+.cartao:hover{border-color:rgba(201,168,106,.6);transform:translateY(-2px)}
+.cartao .num{font-family:Fraunces,Georgia,serif;color:var(--destaque);font-size:1.4rem}
+.cartao h3{margin:10px 0 6px;font-size:1.05rem}.cartao p{margin:0;color:var(--suave);font-size:.93rem}
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.preco{margin-top:26px;background:var(--superficie);border:1px solid var(--borda);border-radius:18px;padding:30px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.preco .valor{font-family:Fraunces,Georgia,serif;font-size:2.2rem;font-weight:600}
+.preco .valor small{font-size:1rem;color:var(--suave);font-family:"Public Sans",sans-serif}
+.preco ul{margin:10px 0 0;padding-left:18px;color:var(--suave)}
+details{border-bottom:1px solid var(--borda);padding:16px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--suave);margin:8px 0 0}
+.final{text-align:center;margin-top:72px;padding:44px 24px;background:var(--superficie);border:1px solid var(--borda);border-radius:20px}
+.final h2{margin-top:0}
+.rodape{margin-top:48px;text-align:center;color:var(--suave);font-size:.82rem}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:36px}.grade,.passos{grid-template-columns:1fr}.preco{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.cta,.cartao{transition:none}}
+</style>
+</head>
+<body data-origem="pela página do Akylla Bot">
+<main class="wrap">
+  <div class="topo">
+    <a class="marca" href="./"><img src="assets/logo-marca-96.png" alt=""><span><b>Akylla</b> <span>Studio</span></span></a>
+    <a class="voltar" href="links.html">← Todos os links</a>
+  </div>
+
+  <section class="hero">
+    <div>
+      <span class="selo">Produto próprio · Akylla Studio</span>
+      <h1>Seu WhatsApp atendendo e anotando pedidos, <em>sem você parar o que está fazendo</em>.</h1>
+      <p class="sub">O Akylla Bot recebe o cliente, responde horário, preço, entrega e pagamento, monta o pedido com o total certo e chama sua equipe só quando a conversa precisa de gente.</p>
+      <a class="cta" href="#" data-whatsapp="Olá! Vi a apresentação do Akylla Bot e quero uma demonstração para o meu negócio.">Quero ver no meu negócio →</a>
+      <p class="nota">Implantação e treinamento 100% online · sem instalar nada no seu computador</p>
+    </div>
+    <div>
+      <div class="telefone">
+        <video src="assets/video/akylla-bot-demo.mp4" poster="assets/img/akylla-bot-demo-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Vídeo de demonstração do Akylla Bot atendendo e anotando um pedido no WhatsApp"></video>
+      </div>
+      <p class="legenda">Demonstração com negócio fictício (Brasa &amp; Pão Hamburgueria). Toque no vídeo para ouvir a trilha.</p>
+    </div>
+  </section>
+
+  <h2>O que ele faz <em>por você</em></h2>
+  <p class="intro">Não é um menu de opções que trava o cliente. É uma conversa: o cliente escreve do jeito dele e o bot entende, confirma e registra.</p>
+  <div class="grade">
+    <article class="cartao"><span class="num">01</span><h3>Atende na hora</h3><p>Saudação com o nome do cliente e respostas de horário, endereço, entrega, Pix e promoções, mesmo fora do horário comercial.</p></article>
+    <article class="cartao"><span class="num">02</span><h3>Anota o pedido</h3><p>Itens, quantidades, observações como “sem cebola”, adicionais e total somado certo, direto na conversa.</p></article>
+    <article class="cartao"><span class="num">03</span><h3>Corrige sem confusão</h3><p>“Tira o duplo” remove o item e recalcula. O cliente ajusta o pedido sem precisar recomeçar.</p></article>
+    <article class="cartao"><span class="num">04</span><h3>Painel de pedidos</h3><p>Você acompanha os pedidos que chegam, o histórico de conversas e o que o bot respondeu, num painel simples.</p></article>
+    <article class="cartao"><span class="num">05</span><h3>Chama um humano</h3><p>Reclamação, negociação ou qualquer assunto fora do roteiro: o bot passa a conversa para você e sai da frente.</p></article>
+    <article class="cartao"><span class="num">06</span><h3>Com a sua marca</h3><p>Cardápio, preços, bairros atendidos, taxa de entrega e tom de voz configurados para o seu negócio.</p></article>
+  </div>
+
+  <h2>Como funciona <em>a implantação</em></h2>
+  <div class="passos">
+    <article class="cartao"><span class="num">1</span><h3>Conversa</h3><p>Você me conta como atende hoje: cardápio, preços, entrega e pagamentos.</p></article>
+    <article class="cartao"><span class="num">2</span><h3>Configuração</h3><p>Eu monto o bot com seus produtos e regras, tudo do meu escritório.</p></article>
+    <article class="cartao"><span class="num">3</span><h3>Teste com você</h3><p>Você testa a conversa antes de ir ao ar e ajustamos o que precisar.</p></article>
+    <article class="cartao"><span class="num">4</span><h3>No ar</h3><p>Conectamos no seu WhatsApp, eu te treino no painel e acompanho os primeiros dias.</p></article>
+  </div>
+
+  <h2>Investimento</h2>
+  <div class="preco">
+    <div>
+      <div class="valor">R$ 897 <small>+ R$ 129/mês</small></div>
+      <ul>
+        <li>Implantação completa com seu cardápio e regras</li>
+        <li>Painel de pedidos e treinamento online</li>
+        <li>Ajustes de cardápio e respostas na mensalidade</li>
+        <li>Pagamento em 2 etapas: 50% para iniciar, 50% na entrega aprovada</li>
+      </ul>
+    </div>
+    <a class="cta" href="#" data-whatsapp="Olá! Vi a apresentação do Akylla Bot e quero uma demonstração para o meu negócio.">Pedir demonstração →</a>
+  </div>
+
+  <h2>Perguntas <em>frequentes</em></h2>
+  <details><summary>Preciso trocar meu número de WhatsApp?</summary><p>Não. O bot trabalha no número que seus clientes já conhecem, e você continua podendo responder manualmente quando quiser.</p></details>
+  <details><summary>Funciona para o meu tipo de negócio?</summary><p>Ele foi feito para quem vende e atende pelo WhatsApp: hamburguerias, pizzarias, restaurantes, marmitas, confeitarias, lojas e prestadores de serviço.</p></details>
+  <details><summary>E se o cliente pedir algo que o bot não sabe?</summary><p>Ele chama você. A conversa passa para atendimento humano e o bot para de responder até você devolver.</p></details>
+  <details><summary>Você vem até minha empresa instalar?</summary><p>Não precisa. Implantação, teste e treinamento são 100% online, com você acompanhando pelo celular ou computador.</p></details>
+
+  <section class="final">
+    <h2>Quer ver o bot atendendo <em>o seu cliente</em>?</h2>
+    <p class="intro" style="margin:0 auto">Me chama no WhatsApp que eu te mostro uma demonstração com o seu cardápio, sem compromisso.</p>
+    <a class="cta" href="#" data-whatsapp="Olá! Vi a apresentação do Akylla Bot e quero uma demonstração para o meu negócio.">Falar no WhatsApp →</a>
+  </section>
+
+  <footer class="rodape">© <span id="ano">2026</span> Akylla Studio · Goiânia/GO · atendimento 100% online</footer>
+</main>
+<script src="js/config.js?v=2026110601"></script>
+<script>document.getElementById("ano").textContent=new Date().getFullYear();</script>
+</body>
+</html>
